@@ -1,0 +1,26 @@
+version: 2
+sources:
+  - name: raw_common
+    schema: "{{ var('raw_schema', target.schema) }}"
+    tables:
+      - name: units
+        identifier: "{{ var('raw_prefix', 'raw_') }}units"
+        description: Analysis units of all four cities (EPSG:3035).
+      - name: unit_location
+        identifier: "{{ var('raw_prefix', 'raw_') }}unit_location"
+        description: OSM-based location indicators per unit, measured from the unit centroid.
+      - name: unit_flood
+        identifier: "{{ var('raw_prefix', 'raw_') }}unit_flood"
+        description: JRC RP100 river flood exposure per unit.
+      - name: unit_air
+        identifier: "{{ var('raw_prefix', 'raw_') }}unit_air"
+        description: NO2 / PM2.5 2024 annual means interpolated (IDW) from monitoring stations to each unit.
+      - name: air_stations
+        identifier: "{{ var('raw_prefix', 'raw_') }}air_stations"
+        description: Monitoring stations with 2024 annual means (Luchtmeetnet, UBA, Madrid, GIOS).
+      - name: mad_barrio_indicators
+        identifier: "{{ var('raw_prefix', 'raw_') }}mad_barrio_indicators"
+        description: Madrid panel de indicadores, latest panel, one row per barrio.
+      - name: waw_sales
+        identifier: "{{ var('raw_prefix', 'raw_') }}waw_sales"
+        description: Warsaw residential unit sales 2023-2026 (GUGiK RCN).

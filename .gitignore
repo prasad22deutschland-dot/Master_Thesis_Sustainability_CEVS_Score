@@ -1,0 +1,16 @@
+raw/
+data/
+*.duckdb
+*.parquet
+__pycache__/
+.ipynb_checkpoints/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.env
+*.env
+!.env.example
+
+.user.yml
+.venv/
+.claude/settings.local.json

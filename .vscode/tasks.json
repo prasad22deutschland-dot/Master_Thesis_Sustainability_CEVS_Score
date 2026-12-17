@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CEVS: run pipeline (course PostgreSQL)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe pipeline.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "CEVS: run pipeline (offline DuckDB)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe pipeline.py --target local",
+      "problemMatcher": []
+    },
+    {
+      "label": "CEVS: rebuild from raw files",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe pipeline.py --rebuild",
+      "problemMatcher": []
+    },
+    {
+      "label": "CEVS: unit tests",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m pytest",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

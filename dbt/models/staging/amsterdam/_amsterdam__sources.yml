@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: raw_ams
+    schema: "{{ var('raw_schema', target.schema) }}"
+    tables:
+      - name: ams_kwb_buurten
+        identifier: "{{ var('raw_prefix', 'raw_') }}ams_kwb_buurten"
+        description: CBS Kerncijfers wijken en buurten 2025, Amsterdam buurten.
+      - name: ams_buurt_geom
+        identifier: "{{ var('raw_prefix', 'raw_') }}ams_buurt_geom"
+        description: CBS/Kadaster Wijk- en Buurtkaart 2025 v2, Amsterdam land buurten (EPSG:28992).
+      - name: ams_pc6hnr_buurt
+        identifier: "{{ var('raw_prefix', 'raw_') }}ams_pc6hnr_buurt"
+        description: CBS buurt per postcode + huisnummer (1 Aug 2025), Amsterdam.
+      - name: ams_energy_labels
+        identifier: "{{ var('raw_prefix', 'raw_') }}ams_energy_labels"
+        description: EP-Online residential energy labels (Dec 2026 total set), Amsterdam-area postcodes.

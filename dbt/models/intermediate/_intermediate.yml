@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: int_essen__zone_building_indicators
+    description: One row per Essen apartment price zone with building-age and heating-source shares (Zensus 2022).
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]
+  - name: int_ams__buurt_building_indicators
+    description: One row per Amsterdam buurt with energy-label shares (EP-Online) and CBS key figures.
+    columns:
+      - name: buurt_code
+        tests: [unique, not_null]

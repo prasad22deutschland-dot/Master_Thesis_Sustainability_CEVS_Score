@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: fct_unit_features
+    description: One row per analysis unit across Amsterdam, Essen, Madrid and Warsaw with price, building, location and flood indicators.
+    columns:
+      - name: unit_id
+        tests: [unique, not_null]
+      - name: no2_ugm3
+        description: NO2 annual mean 2024 (µg/m³), background stations, IDW. Null where a city has no station data.
+      - name: city
+        tests:
+          - accepted_values:
+              values: ['Amsterdam', 'Essen', 'Madrid', 'Warsaw']
+  - name: fct_unit_cevs
+    description: >
+      CEVS per unit. Indicators min-max scaled 0-100 within city (100 = best); pillars Building / Banking / Location;
+      CEVS for three thesis weight scenarios (s1 45/30/25, s2 35/35/30, s3 30/30/40) with grades A-E (fixed bands).
+      Scores rank units within a city only. Distance to centre is excluded from the score (regression control).
+    columns:
+      - name: unit_id
+        tests: [unique, not_null]
+      - name: city
+        tests: [not_null]
+      - name: pillar_banking
+        description: Mean of inverted flood share and inverted share of poor energy (Amsterdam EFG labels, Essen fossil heating); flood only in Madrid and Warsaw.
+        tests: [not_null]
+      - name: pillar_location
+        description: Mean of transit stops, inverted distances to rail/school/health/supermarket, green share, inverted NO2 and PM2.5. Excludes distance to centre.
+        tests: [not_null]
+      - name: cevs_s1
+        description: CEVS, weights 45/30/25 (Building/Banking/Location). Null when the building pillar is missing.
+      - name: grade_s1
+        tests:
+          - accepted_values:
+              values: ['A', 'B', 'C', 'D', 'E']

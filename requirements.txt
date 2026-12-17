@@ -1,0 +1,31 @@
+# data processing
+pandas>=2.2
+pyarrow
+openpyxl
+lxml
+duckdb>=1.1
+# spatial
+geopandas>=1.0
+pyogrio
+shapely>=2.0
+rasterio
+osmium
+# database upload
+python-dotenv
+sqlalchemy>=2.0
+psycopg2-binary
+# modelling & charts
+statsmodels
+libpysal
+esda
+spreg
+matplotlib
+# notebooks (run headless: jupyter execute / nbclient)
+nbformat
+nbclient
+ipykernel
+# testing
+pytest
+# dbt Core (optional - only if you run dbt locally instead of dbt Cloud)
+dbt-postgres
+dbt-duckdb

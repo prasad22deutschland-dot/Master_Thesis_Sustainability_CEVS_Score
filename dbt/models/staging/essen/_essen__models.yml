@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: stg_essen__irw_zones
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]
+      - name: price_eur_m2
+        tests: [not_null]
+  - name: stg_essen__zensus_baujahr
+    columns:
+      - name: grid_id
+        tests: [not_null]
+  - name: stg_essen__zensus_energie
+    columns:
+      - name: grid_id
+        tests: [not_null]

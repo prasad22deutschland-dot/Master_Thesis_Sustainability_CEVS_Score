@@ -1,0 +1,27 @@
+name: cevs
+version: "0.2.0"
+config-version: 2
+profile: cevs
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# Raw tables are uploaded by python/publish_to_postgres.py as raw_<table> into the target schema.
+# Override for local DuckDB runs, e.g. --vars '{raw_schema: main}'
+vars:
+  raw_prefix: "raw_"
+  # CEVS pillar weights (Building / Banking / Location), scenarios from the thesis. Each must sum to 1.
+  cevs_scenarios:
+    s1: {building: 0.45, banking: 0.30, location: 0.25}
+    s2: {building: 0.35, banking: 0.35, location: 0.30}
+    s3: {building: 0.30, banking: 0.30, location: 0.40}
+
+# No custom schemas: everything is built into the target schema (course server permissions).
+models:
+  cevs:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

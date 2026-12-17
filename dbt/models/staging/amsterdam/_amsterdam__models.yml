@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_ams__kwb_buurten
+    columns:
+      - name: buurt_code
+        tests: [unique, not_null]
+  - name: stg_ams__energy_labels
+    columns:
+      - name: energy_class_score
+        tests: [not_null]
+  - name: stg_ams__pc6hnr_buurt
+    columns:
+      - name: buurt_code
+        tests: [not_null]

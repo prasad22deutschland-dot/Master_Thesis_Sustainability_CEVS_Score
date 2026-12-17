@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: stg_waw__sales
+    columns:
+      - name: sale_id
+        tests: [unique, not_null]
+  - name: stg_mad__barrios
+    columns:
+      - name: unit_id
+        tests: [unique, not_null]

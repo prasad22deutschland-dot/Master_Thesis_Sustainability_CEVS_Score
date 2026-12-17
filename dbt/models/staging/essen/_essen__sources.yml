@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: raw
+    schema: "{{ var('raw_schema', target.schema) }}"
+    tables:
+      - name: essen_irw_zones
+        identifier: "{{ var('raw_prefix', 'raw_') }}essen_irw_zones"
+        description: BORIS-NRW Immobilienrichtwerte 2026, Teilmarkt 1 (Eigentumswohnungen), Essen. One row per price zone.
+      - name: essen_zensus_baujahr
+        identifier: "{{ var('raw_prefix', 'raw_') }}essen_zensus_baujahr"
+        description: Zensus 2022 100 m grid - residential buildings by construction decade, assigned to IRW zone.
+      - name: essen_zensus_energie
+        identifier: "{{ var('raw_prefix', 'raw_') }}essen_zensus_energie"
+        description: Zensus 2022 100 m grid - residential buildings by heating energy source, assigned to IRW zone.
