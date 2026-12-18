@@ -85,13 +85,18 @@ CEVS scoring model `fct_unit_cevs` (17 Dec 2026). CEVS design (decided by Prasad
   location controls (pooled −0.3 %/10 pts, p=0.49, all 3 weightings ≈0); location pillar +3.2 % (Warsaw-driven);
   banking pillar negative in Amsterdam/Essen (old stock = good areas); spatial models leave small positive CEVS
   effect in Essen (+0.7–1.3 %) and Madrid (+3–4 %, n=131, weak). Residual Moran's I 0.26–0.73.
-Tableau dashboard built by Prasad (17 Dec 2026) from `tableau/CEVS_dashboard_starter.twb`; screenshot in
-`docs/images/dashboard.png`. README rewritten as the final project page; `docs/thesis_vs_real_data.md` added.
-Published on Tableau Public (18 Dec 2026) via Tableau Desktop Public Edition from `tableau/CEVS_dashboard_starter.twbx`:
-https://public.tableau.com/shared/4Q9H99Y7N  (linked in README).
-Next:
-1. Optional: replace `docs/images/dashboard.png` with a screenshot of the published version (n/a in light grey).
-2. Open data gaps (checked 17 Dec 2026, still open):
+Tableau dashboard built by Prasad (17 Dec 2026) from `tableau/CEVS_dashboard_starter.twb`. README rewritten as the
+final project page; `docs/thesis_vs_real_data.md` added.
+Published on Tableau Public (18 Dec 2026) as "CEVS on Real Data: Does ESG Quality Show Up in Neighbourhood Prices?"
+from `tableau/CEVS_dashboard_starter.twbx` (packaged, git-ignored) via the free Tableau Desktop Public Edition
+(licensed Desktop cannot publish to Public; the browser editor cannot open a workbook):
+https://public.tableau.com/shared/4Q9H99Y7N (linked in README; profile: public.tableau.com/app/profile/prasad.natuskar).
+`docs/images/dashboard.png` = screenshot of the published version. Colours and grade palette accepted as final by
+Prasad (18 Dec 2026): no further dashboard changes planned. To update the viz later: edit the .twbx in Tableau Public
+Desktop and use File → Save to Tableau Public (same link).
+**Project status: complete.** Remaining:
+1. Push the latest README/CLAUDE.md/dashboard image with `/publish-github`.
+2. Optional: open data gaps (checked 17 Dec 2026, still open; the project is complete without them):
    - EEA 1 km interpolated PM2.5 grid (GeoTIFF, EPSG:3035, CC BY 4.0; sdi.eea.europa.eu catalogue): EEA services show
      "Temporary disruption". Retry later; station-based IDW stays in use until then.
    - Warsaw building age: no usable open source. City WFS `wms2.um.warszawa.pl/geoserver/wfs/wfs` layer `wfs:budynki`
