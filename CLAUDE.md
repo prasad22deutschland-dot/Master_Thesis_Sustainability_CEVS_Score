@@ -94,9 +94,8 @@ https://public.tableau.com/shared/4Q9H99Y7N (linked in README; profile: public.t
 `docs/images/dashboard.png` = screenshot of the published version. Colours and grade palette accepted as final by
 Prasad (18 Dec 2026): no further dashboard changes planned. To update the viz later: edit the .twbx in Tableau Public
 Desktop and use File → Save to Tableau Public (same link).
-**Project status: complete.** Remaining:
-1. Push the latest README/CLAUDE.md/dashboard image with `/publish-github`.
-2. Optional: open data gaps (checked 17 Dec 2026, still open; the project is complete without them):
+**Project status: complete** (all files pushed to GitHub, 18 Dec 2026).
+Optional: open data gaps (checked 17 Dec 2026, still open; the project is complete without them):
    - EEA 1 km interpolated PM2.5 grid (GeoTIFF, EPSG:3035, CC BY 4.0; sdi.eea.europa.eu catalogue): EEA services show
      "Temporary disruption". Retry later; station-based IDW stays in use until then.
    - Warsaw building age: no usable open source. City WFS `wms2.um.warszawa.pl/geoserver/wfs/wfs` layer `wfs:budynki`
