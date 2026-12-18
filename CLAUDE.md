@@ -85,7 +85,11 @@ CEVS scoring model `fct_unit_cevs` (17 Dec 2026). CEVS design (decided by Prasad
   location controls (pooled −0.3 %/10 pts, p=0.49, all 3 weightings ≈0); location pillar +3.2 % (Warsaw-driven);
   banking pillar negative in Amsterdam/Essen (old stock = good areas); spatial models leave small positive CEVS
   effect in Essen (+0.7–1.3 %) and Madrid (+3–4 %, n=131, weak). Residual Moran's I 0.26–0.73.
+Tableau dashboard built by Prasad (17 Dec 2026) from `tableau/CEVS_dashboard_starter.twb`; screenshot in
+`docs/images/dashboard.png`. README rewritten as the final project page; `docs/thesis_vs_real_data.md` added.
 Next:
+0. Before publishing: set grade "n/a" to light grey; extract both data sources; save as `tableau/CEVS_dashboard.twbx`
+   (git-ignored); Save to Tableau Public; put the URL into README ("Dashboard" section) and here.
 1. Tableau dashboard: data ready (`price_pctile_city`/`price_index_city` in the unit files, `cevs_pillars_long.csv`);
    build guide `docs/tableau_dashboard.md`. Prasad builds it in Tableau Desktop 2026.3 and publishes to Tableau Public,
    then add the URL to README.

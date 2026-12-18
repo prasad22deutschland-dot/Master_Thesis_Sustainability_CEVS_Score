@@ -14,3 +14,10 @@ dbt/dbt_packages/
 .user.yml
 .venv/
 .claude/settings.local.json
+
+# editor / tool caches
+.pytest_cache/
+# Tableau temporary lock files and packaged workbooks (data copies)
+~*.twbr
+*.twbr
+*.twbx

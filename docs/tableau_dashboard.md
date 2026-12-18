@@ -1,5 +1,8 @@
 # Tableau dashboard — build guide (Tableau Desktop 2026.3 → Tableau Public)
 
+**Starter workbook:** `tableau/CEVS_dashboard_starter.twb` already contains both data sources (sections 1),
+the parameters (2) and all calculated fields (3), plus five empty sheets. Open it and start at section 4.
+
 Goal: one dashboard, **"CEVS — does ESG quality show up in neighbourhood prices?"**, with three views
 (map of CEVS by city, price vs CEVS, pillar breakdown) plus the model result in one line.
 Files come from `python pipeline.py --only tableau` (or `--target local --only tableau`) in `data/tableau/`.
@@ -69,7 +72,7 @@ Pillars source: create the same `In selected city` field there (`[City] = [p_Cit
 **4.3 Pillar breakdown — "What drives the score"** (Pillars)
 - Rows `Grade S1`, Columns `AVG(Contribution S1)`, Colour `Pillar` (3 distinct colours, same in every sheet:
   Building / Banking / Location). Stacked bar = average weighted contribution to CEVS s1 per grade.
-- Filter `In selected city`. Label: `AVG(Pillar Score)` in the tooltip.
+- Filter `In selected city`, and filter `Grade S1` → exclude **Null** (units without a CEVS). Label: `AVG(Pillar Score)` in the tooltip.
 - Note: this sheet uses the 45/30/25 weights only (the long table carries s1 contributions).
 
 **4.4 Grade distribution** (Units)
@@ -79,15 +82,16 @@ Pillars source: create the same `In selected city` field there (`[City] = [p_Cit
 - Caption: "Fixed bands (A ≥ 80 … E < 20) on a within-city scale: grades compare units within a city, not cities."
 
 **4.5 KPI tiles** (Units, each a text sheet filtered by `In selected city`)
-- Units: `CNT(unit_id)` · Median CEVS: `MEDIAN(CEVS (selected))` · Share A/B: `SUM(IIF([Grade (selected)] <= "B",1,0)) / COUNT([Unit Id])`.
+- Units: `CNT(unit_id)` · Median CEVS: `MEDIAN(CEVS (selected))` · Share A/B: calculated field `Share A/B (selected)` = `SUM(IIF([Grade (selected)] <= "B",1,0)) / COUNT([Grade (selected)])` (denominator = graded units only; 47 Amsterdam units have no grade).
 
 ## 5. Dashboard
 - Size: **Fixed 1400 × 900** (Tableau Public renders fixed sizes reliably).
 - Layout: title + one-sentence finding across the top; parameters `p_City` and `p_Scenario` top right;
   row 1 = Map (left, ~55 %) and Scatter (right); row 2 = Pillar breakdown, Grade distribution, KPI tiles.
 - Title: *CEVS on real data: does ESG quality show up in neighbourhood prices?*
-- Finding text: *No. Once distance to the centre is controlled for, CEVS has no price effect (−0.3 % per 10 points,
-  p = 0.49). Only location quality is priced. Source: notebooks/03_models.ipynb.*
+- Finding text: *Not robustly. Once distance to the centre is controlled for, the pooled effect is −0.3 % per 10 CEVS
+  points (p = 0.49). Spatial models leave only a small positive effect in Essen and Madrid. What prices clearly reward
+  is location quality. Source: notebooks/03_models.ipynb.*
 - Footer (licences, required): *Data: CBS and Kadaster (CC BY 4.0); EP-Online/RVO; BORIS-NRW (dl-de/zero-2-0);
   Zensus 2022 (dl-de/by-2-0); Ayuntamiento de Madrid (CC BY 4.0); GUGiK RCN; © OpenStreetMap contributors (ODbL);
   JRC/Copernicus EMS flood maps (ODbL); air quality: Luchtmeetnet/RIVM/GGD Amsterdam, Umweltbundesamt, Ayuntamiento de
