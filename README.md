@@ -17,7 +17,7 @@ How this compares with the thesis: [docs/thesis_vs_real_data.md](docs/thesis_vs_
 ## Dashboard
 ![CEVS dashboard](docs/images/dashboard.png)
 
-Interactive version on Tableau Public: *link to follow*. Build guide: [docs/tableau_dashboard.md](docs/tableau_dashboard.md).
+**Interactive version on Tableau Public: [CEVS on Real Data](https://public.tableau.com/shared/4Q9H99Y7N)**. Build guide: [docs/tableau_dashboard.md](docs/tableau_dashboard.md).
 
 ## Data and unit of analysis
 Open data linking a home's energy certificate to its sale price does not exist in Germany, Spain or Poland, so the

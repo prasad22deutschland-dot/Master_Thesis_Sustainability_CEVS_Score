@@ -87,12 +87,10 @@ CEVS scoring model `fct_unit_cevs` (17 Dec 2026). CEVS design (decided by Prasad
   effect in Essen (+0.7–1.3 %) and Madrid (+3–4 %, n=131, weak). Residual Moran's I 0.26–0.73.
 Tableau dashboard built by Prasad (17 Dec 2026) from `tableau/CEVS_dashboard_starter.twb`; screenshot in
 `docs/images/dashboard.png`. README rewritten as the final project page; `docs/thesis_vs_real_data.md` added.
+Published on Tableau Public (18 Dec 2026) via Tableau Desktop Public Edition from `tableau/CEVS_dashboard_starter.twbx`:
+https://public.tableau.com/shared/4Q9H99Y7N  (linked in README).
 Next:
-0. Before publishing: set grade "n/a" to light grey; extract both data sources; save as `tableau/CEVS_dashboard.twbx`
-   (git-ignored); Save to Tableau Public; put the URL into README ("Dashboard" section) and here.
-1. Tableau dashboard: data ready (`price_pctile_city`/`price_index_city` in the unit files, `cevs_pillars_long.csv`);
-   build guide `docs/tableau_dashboard.md`. Prasad builds it in Tableau Desktop 2026.3 and publishes to Tableau Public,
-   then add the URL to README.
+1. Optional: replace `docs/images/dashboard.png` with a screenshot of the published version (n/a in light grey).
 2. Open data gaps (checked 17 Dec 2026, still open):
    - EEA 1 km interpolated PM2.5 grid (GeoTIFF, EPSG:3035, CC BY 4.0; sdi.eea.europa.eu catalogue): EEA services show
      "Temporary disruption". Retry later; station-based IDW stays in use until then.
